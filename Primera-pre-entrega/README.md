@@ -488,7 +488,8 @@ Esta comprobación confirma que los 100 eventos enviados fueron recuperados desd
 
 ### 11.4. Envío de un registro mediante AWS CLI
 
-También se puede enviar un evento individual directamente desde AWS CLI:
+Se realizó una prueba adicional enviando un evento individual
+directamente a Kinesis mediante AWS CLI:
 
 ```bash
 aws --endpoint-url=http://localhost:4566 kinesis put-record \
@@ -501,8 +502,24 @@ aws --endpoint-url=http://localhost:4566 kinesis put-record \
 
 La respuesta devuelve el `ShardId` y el `SequenceNumber` del registro.
 
+{
+    "ShardId": "shardId-000000000000",
+    "SequenceNumber": "49681086844724276305771520466112798190402108002544910338",
+    "EncryptionType": "KMS"
+}
+
 Este comando es una prueba adicional independiente del productor Python.
 
+Posteriormente, se localizó el objeto generado por Firehose
+en S3 y se recuperó su contenido:
+
+```bash
+aws --endpoint-url=http://localhost:4566 s3 cp \
+  s3://lakehouse-dev-data/streaming/events/2026/12/12/21/lakehouse-dev-firehose-2026-12-12-21-07-31-c56e87b2-3787-4a4c-ace7-1295f8a4613e \
+  -
+```
+Contenido recuperado:
+{"event_id":"cli-001","event_type":"purchase","customer_id":"customer-cli","amount":150.50}
 ---
 
 ## 12. Comandos de referencia
