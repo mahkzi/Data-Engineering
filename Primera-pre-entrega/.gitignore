@@ -1,8 +1,14 @@
-@"
-.terraform/
-.terraform.lock.hcl
+# Terraform
+**/.terraform/*
 *.tfstate
 *.tfstate.*
-checkpoints/
+crash.log
+crash.*.log
+
+# Local environment and secrets
 .env
-"@ | Out-File -FilePath ".\.gitignore" -Encoding utf8
+.env.*
+!.env.example
+
+# Checkpoints
+checkpoints/

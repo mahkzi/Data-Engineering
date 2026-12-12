@@ -28,11 +28,6 @@ variable "azs" {
   description = "Zonas de disponibilidad"
 }
 
-variable "lakehouse_bucket_name" {
-  type        = string
-  description = "Nombre del bucket S3 del lakehouse"
-}
-
 variable "lakehouse_prefix" {
   type        = string
   description = "Prefijo S3 para el rol de procesamiento"
