@@ -6,7 +6,6 @@
 
 # Terraform / Terragrunt / LocalStack
 .terraform/
-.terraform.lock.hcl
 *.tfstate
 *.tfstate.*
 crash.log

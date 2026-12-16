@@ -4,5 +4,4 @@ aws_region           = "us-east-1"
 vpc_cidr             = "10.10.0.0/16"
 private_subnet_cidrs = ["10.10.1.0/24", "10.10.2.0/24"]
 azs                  = ["us-east-1a", "us-east-1b"]
-lakehouse_bucket_name = "tf-state-dev"
-lakehouse_prefix      = "streaming/events"
+lakehouse_prefix     = "streaming/events"
